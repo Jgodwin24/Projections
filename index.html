@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nash Projections 2026–2028</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f9f9f9; }
+    .container { display: grid; grid-template-columns: 60% 40%; gap: 20px; align-items: start; }
+    .card { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    h1 { font-size: 22px; margin-bottom: 10px; }
+    h2 { font-size: 18px; margin-top: 0; }
+    ul { margin: 0; padding-left: 18px; }
+    .note { font-size: 12px; color: #555; margin-top: 15px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Nash Projections 2026–2028 (Directional)</h1>
+    <div class="container">
+      <div>
+        <canvas id="revenueChart"></canvas>
+      </div>
+      <div>
+        <h2>Key Takeaways</h2>
+        <ul>
+          <li><b>Tourism tailwind:</b> Nashville visitors projected from 16.9M (2024) → 18M+ (2027).</li>
+          <li><b>Wholesale = growth engine:</b> Potential to double from ~$1.0M (2024) → ~$2.0M by 2028.</li>
+          <li><b>Ecommerce stable:</b> Gradual gains, not explosive.</li>
+          <li><b>Pop-ups:</b> Consistent six-figure add.</li>
+          <li><b>Hillsboro:</b> Declining — decision point whether to sunset.</li>
+        </ul>
+        <p class="note">*These are rough directional estimates. Accounting should own the detailed forecast (COGS, payroll, EBITDA) since they have full P&amp;L visibility.*</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('revenueChart').getContext('2d');
+    const data = {
+      labels: ['2025E', '2026', '2027', '2028'],
+      datasets: [
+        { label: 'Downtown', data: [5088000, 5157000, 5405000, 5742000], backgroundColor: '#1f77b4' },
+        { label: 'Hillsboro', data: [434000, 349000, 265000, 180000], backgroundColor: '#ff7f0e' },
+        { label: 'Opry Mills', data: [27000, 306000, 501000, 675000], backgroundColor: '#2ca02c' },
+        { label: 'Ecommerce', data: [432000, 467000, 506000, 550000], backgroundColor: '#d62728' },
+        { label: 'Wholesale', data: [1073000, 1235000, 1485000, 1980000], backgroundColor: '#9467bd' },
+        { label: 'Pop-ups', data: [102000, 113000, 127000, 143000], backgroundColor: '#8c564b' }
+      ]
+    };
+
+    new Chart(ctx, {
+      type: 'bar',
+      data: data,
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom' },
+          title: { display: true, text: 'Revenue by Channel (in $)' },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return context.dataset.label + ': $' + context.raw.toLocaleString();
+              }
+            }
+          }
+        },
+        scales: { 
+          x: { stacked: true }, 
+          y: { 
+            stacked: true,
+            ticks: {
+              callback: function(value) {
+                return '$' + value.toLocaleString();
+              }
+            }
+          } 
+        }
+      }
+    });
+  </script>
+</body>
+</html>
